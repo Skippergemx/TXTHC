@@ -1,67 +1,180 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  ShoppingBag, Leaf, ShieldCheck, Menu, X, ArrowRight, 
-  Heart, Users, MapPin, Zap, Moon, Sun, BookOpen, 
-  Play, Trophy, Newspaper, Percent, Music
+import {
+  Sun, Moon,
+  ShoppingBag, Leaf, ShieldCheck, Menu, X, ArrowRight,
+  MapPin, Zap, BookOpen, Play, Trophy, Newspaper,
+  Percent, Music, Search, Volume2, VolumeX, PlayCircle,
+  PauseCircle, ArrowDownUp, Star, Filter, Heart,
+  Users, SkipForward, FlaskConical
 } from 'lucide-react';
 
 // --- CONFIGURATION ---
 const APP_NAME = "TXTHC";
 const APP_SUBTITLE = "Texas THC Helping Community";
+const KAM_SCRIPT_ID = "KA-7Y2H09WTSN";
+
+const handleImageError = (e) => {
+  e.target.src = 'https://images.unsplash.com/photo-1601625463688-6db199cb1b0e?auto=format&fit=crop&q=80&w=400';
+};
 
 const App = () => {
   const [activeTab, setActiveTab] = useState('shop');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
+
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.backgroundColor = '#050605';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.backgroundColor = '#ecfdf5'; // emerald-50
+    }
+  }, [isDarkMode]);
+
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
+
+    // Inject Katalys KAM Script
+    const scriptId = 'katalys-kam-script';
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = `https://cdn.katalys.com/kam.js?id=${KAM_SCRIPT_ID}`;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // --- NAVIGATION COMPONENT ---
+  const JoinModal = () => {
+    if (!isJoinModalOpen) return null;
+    return (
+      <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-emerald-50 dark:bg-[#050605]/80 backdrop-blur-sm p-4">
+        <div className="bg-white dark:bg-[#0d0f0d] border border-emerald-300/50 dark:border-emerald-900/50 rounded-3xl p-8 max-w-md w-full shadow-2xl relative animate-in fade-in zoom-in duration-300">
+          <button
+            onClick={() => setIsJoinModalOpen(false)}
+            className="absolute top-4 right-4 text-emerald-900/40 dark:text-emerald-100/40 hover:text-emerald-600 dark:text-emerald-400 transition-colors"
+          >
+            <X />
+          </button>
+          <div className="flex justify-center mb-6">
+            <div className="w-16 h-16 bg-emerald-200/40 dark:bg-emerald-900/40 rounded-2xl flex items-center justify-center border border-emerald-500/20">
+              <Leaf className="text-emerald-600 dark:text-emerald-400" size={32} />
+            </div>
+          </div>
+          <h3 className="text-2xl font-black text-center mb-2 uppercase italic tracking-tight">Join the Community</h3>
+          <p className="text-emerald-900/50 dark:text-emerald-100/50 text-center text-sm mb-6 font-medium">
+            Sign up for the TXTHC newsletter to get exclusive deals, community updates, and science-backed medicinal guidance.
+          </p>
+          <form onSubmit={(e) => { e.preventDefault(); setIsJoinModalOpen(false); }} className="space-y-4">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              required
+              className="w-full bg-emerald-50 dark:bg-[#050605] border border-emerald-300/30 dark:border-emerald-900/30 rounded-xl px-4 py-3 text-emerald-950 dark:text-emerald-50 focus:outline-none focus:border-emerald-500 transition-colors font-medium"
+            />
+            <button type="submit" className="w-full bg-emerald-500 text-white dark:text-[#050605] font-black uppercase tracking-widest py-3 rounded-xl hover:bg-emerald-400 transition-colors flex items-center justify-center gap-2">
+              Subscribe Now <ArrowRight size={18} />
+            </button>
+          </form>
+          <p className="text-[10px] text-emerald-900/30 dark:text-emerald-100/30 text-center mt-4 tracking-widest uppercase">
+            We respect your privacy. No spam.
+          </p>
+        </div>
+      </div>
+    );
+  };
+
   const Nav = () => (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[#0d0f0d]/95 backdrop-blur-md py-3 shadow-2xl border-b border-emerald-900/30' : 'bg-transparent py-6'}`}>
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white dark:bg-[#0d0f0d]/90 backdrop-blur-xl py-4 shadow-2xl border-b border-emerald-300/30 dark:border-emerald-900/30' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveTab('shop')}>
-          <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+          <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.3)] border border-emerald-400/20">
             <Leaf className="text-white" size={20} />
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-xl font-black tracking-tight uppercase italic">{APP_NAME}</span>
+            <span className="text-xl font-black tracking-tight uppercase italic text-emerald-950 dark:text-emerald-50">{APP_NAME}</span>
             <span className="text-[9px] text-emerald-500 font-bold uppercase tracking-[0.2em]">Portal</span>
           </div>
         </div>
 
         <div className="hidden md:flex items-center gap-8 font-bold text-[10px] tracking-[0.2em] uppercase">
           {[
-            { id: 'shop', label: 'Curated Shop', icon: <ShoppingBag size={14}/> },
-            { id: 'deals', label: 'Weekly Steals', icon: <Percent size={14}/> },
-            { id: 'learn', label: 'Education', icon: <BookOpen size={14}/> },
-            { id: 'fun', label: 'The Lounge', icon: <Music size={14}/> }
+            { id: 'shop', label: 'Curated Shop', icon: <ShoppingBag size={14} /> },
+            { id: 'deals', label: 'Weekly Steals', icon: <Percent size={14} /> },
+            { id: 'learn', label: 'Education', icon: <BookOpen size={14} /> },
+            { id: 'fun', label: 'The Lounge', icon: <Music size={14} /> }
           ].map((item) => (
-            <button 
+            <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`flex items-center gap-2 transition-colors ${activeTab === item.id ? 'text-emerald-400' : 'text-emerald-100/50 hover:text-emerald-200'}`}
+              className={`flex items-center gap-2 transition-colors duration-300 ${activeTab === item.id ? 'text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-400 pb-1' : 'text-emerald-900/50 dark:text-emerald-100/50 hover:text-emerald-200 pb-1 border-b-2 border-transparent'}`}
             >
               {item.icon} {item.label}
             </button>
           ))}
-          <button className="bg-emerald-600 text-white px-5 py-2 rounded-full hover:bg-emerald-500 transition-all font-black">
+
+          <button
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors bg-emerald-100 dark:bg-emerald-900/30 p-2 rounded-full"
+          >
+            {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          <button
+            onClick={() => setIsJoinModalOpen(true)}
+            className="bg-emerald-600 text-white px-6 py-2.5 rounded-full hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all font-black shadow-[0_0_15px_rgba(16,185,129,0.4)]"
+          >
             JOIN US
           </button>
         </div>
 
-        <button className="md:hidden text-emerald-400" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X /> : <Menu />}
+        <button className="md:hidden text-emerald-600 dark:text-emerald-400 p-2 bg-emerald-100/30 dark:bg-emerald-950/30 rounded-lg" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-[#0d0f0d]/95 backdrop-blur-xl border-b border-emerald-300/30 dark:border-emerald-900/30 py-4 px-6 flex flex-col gap-4 animate-in slide-in-from-top-4">
+          {[
+            { id: 'shop', label: 'Curated Shop', icon: <ShoppingBag size={16} /> },
+            { id: 'deals', label: 'Weekly Steals', icon: <Percent size={16} /> },
+            { id: 'learn', label: 'Education', icon: <BookOpen size={16} /> },
+            { id: 'fun', label: 'The Lounge', icon: <Music size={16} /> }
+          ].map((item) => (
+            <button
+              key={item.id}
+              onClick={() => { setActiveTab(item.id); setIsMenuOpen(false); }}
+              className={`flex items-center gap-4 text-sm font-bold tracking-[0.1em] uppercase p-3 rounded-xl transition-colors ${activeTab === item.id ? 'bg-emerald-200/30 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : 'text-emerald-900/50 dark:text-emerald-100/50 hover:bg-emerald-200/10 dark:bg-emerald-900/10'}`}
+            >
+              {item.icon} {item.label}
+            </button>
+          ))}
+
+          <button
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            className="w-full bg-emerald-200 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-400 px-5 py-3 rounded-xl font-black mt-2 tracking-widest uppercase flex justify-center items-center gap-2"
+          >
+            {isDarkMode ? <><Sun size={18} /> Light Mode</> : <><Moon size={18} /> Dark Mode</>}
+          </button>
+          <button
+            onClick={() => { setIsJoinModalOpen(true); setIsMenuOpen(false); }}
+            className="w-full bg-emerald-600 text-white px-5 py-3 rounded-xl font-black mt-2 tracking-widest uppercase"
+          >
+            Join the Community
+          </button>
+        </div>
+      )}
     </nav>
   );
 
-  // --- PAGE CONTENT ROUTER ---
   const renderContent = () => {
     switch (activeTab) {
       case 'deals': return <DealsPage />;
@@ -72,23 +185,30 @@ const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0f0d] text-emerald-50 font-sans selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-emerald-50 dark:bg-[#050605] text-emerald-950 dark:text-emerald-50 font-sans selection:bg-emerald-500 selection:text-white dark:text-[#050605]">
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/10 via-[#050605] to-[#050605] pointer-events-none"></div>
       <Nav />
       {renderContent()}
-      
-      {/* Universal Footer */}
-      <footer className="py-20 px-6 bg-[#050605] border-t border-emerald-900/30">
+      <JoinModal />
+
+      <footer className="py-20 px-6 bg-emerald-100 dark:bg-[#030403] border-t border-emerald-300/20 dark:border-emerald-900/20 relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
           <div className="flex flex-col items-center md:items-start gap-4">
             <div className="flex items-center gap-3">
-              <Leaf className="text-emerald-500" size={32} />
+              <Leaf className="text-emerald-600" size={32} />
               <span className="font-black text-3xl tracking-tighter uppercase italic">{APP_NAME}</span>
             </div>
-            <p className="text-[10px] text-emerald-100/30 font-bold uppercase tracking-[0.2em]">{APP_SUBTITLE}</p>
+            <p className="text-[10px] text-emerald-900/40 dark:text-emerald-100/40 font-bold uppercase tracking-[0.2em]">{APP_SUBTITLE}</p>
           </div>
-          <p className="text-[9px] text-emerald-100/20 uppercase tracking-widest max-w-sm">
-            TXTHC is a curated community portal and commerce destination. We only recommend lab-verified, Texas-compliant medicinal goods.
-          </p>
+          <div className="flex flex-col gap-4 items-center md:items-end">
+            <p className="text-[10px] text-emerald-900/30 dark:text-emerald-100/30 uppercase tracking-widest max-w-sm font-medium leading-relaxed">
+              TXTHC is a curated community portal and commerce destination. We recommend highly-vetted, lab-tested medicinal goods tailored for compassion and relief.
+            </p>
+            <div className="flex gap-4">
+              <span className="text-xs text-emerald-900/20 dark:text-emerald-100/20 hover:text-emerald-600 dark:text-emerald-400 cursor-pointer transition-colors">Privacy Policy</span>
+              <span className="text-xs text-emerald-900/20 dark:text-emerald-100/20 hover:text-emerald-600 dark:text-emerald-400 cursor-pointer transition-colors">Terms of Service</span>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
@@ -97,78 +217,198 @@ const App = () => {
 
 // --- SUB-PAGES ---
 
-const ShopPage = ({ setActiveTab }) => (
-  <>
-    <section className="relative pt-40 pb-24 px-6">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-8">
-            <MapPin size={12} /> The One-Stop TX Medicinal Portal
-          </div>
-          <h1 className="text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter uppercase italic">
-            KNOWLEDGE <br /> <span className="text-emerald-500">& RELIEF.</span>
-          </h1>
-          <p className="text-lg text-emerald-100/60 mb-10 max-w-lg leading-relaxed font-medium">
-            We don't just sell; we curate. Discover the best deals, science-backed education, and a community that actually helps.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button className="bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase text-xs tracking-[0.2em] px-10 py-5 rounded-xl flex items-center gap-3 shadow-2xl transition-all">
-              Top Recommendations <ArrowRight size={18} />
-            </button>
-            <button 
-              onClick={() => setActiveTab('deals')}
-              className="border border-emerald-900/50 hover:border-emerald-500 bg-emerald-950/20 px-8 py-5 rounded-xl font-black text-xs uppercase tracking-[0.2em] transition-all"
-            >
-              See Weekly Steals
-            </button>
-          </div>
-        </div>
-        <div className="relative">
-          <div className="w-full aspect-video rounded-[3rem] overflow-hidden border border-emerald-900/50 group bg-emerald-950/20">
-            <img 
-              src="https://images.unsplash.com/photo-1590156221122-c748e78f2a7a?auto=format&fit=crop&q=80&w=1200" 
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[3000ms]"
-              alt="Community Focus"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f0d] via-transparent to-transparent"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </>
-);
+const ShopPage = ({ setActiveTab }) => {
+  const categories = [
+    { title: "Tinctures", count: "12 Products" },
+    { title: "Gummies", count: "24 Products" },
+    { title: "Topicals", count: "8 Products" },
+    { title: "Pet Wellness", count: "5 Products" },
+  ];
 
-const DealsPage = () => {
-  const deals = [
-    { title: "2-for-1 Hill Country Gummies", brand: "LoneStar Botanicals", expiry: "Ends in 2 days", discount: "50% OFF" },
-    { title: "Bulk Relief Tincture Bundle", brand: "Texas Relief Co.", expiry: "Ends in 5 days", discount: "SAVE $40" },
-    { title: "First-Time Patient Box", brand: "TXTHC Selection", expiry: "Weekly Deal", discount: "30% OFF" },
+  const products = [
+    { name: "Hill Country Relief Drops", category: "Tinctures", price: "$45", rating: "4.9", reviews: 128, img: "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&q=80&w=400" },
+    { name: "LoneStar Nighttime Gummies", category: "Gummies", price: "$30", rating: "4.8", reviews: 95, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
+    { name: "Desert Bloom Muscle Rub", category: "Topicals", price: "$55", rating: "5.0", reviews: 42, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400" },
+    { name: "Pawsitive Vibes Pet Oil", category: "Pet Wellness", price: "$35", rating: "4.7", reviews: 88, img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=400" },
+    { name: "Solarpunk Energy Drops", category: "Tinctures", price: "$50", rating: "4.9", reviews: 210, img: "https://images.unsplash.com/photo-1629363447934-8ab01c0022a8?auto=format&fit=crop&q=80&w=400" },
+    { name: "Austin Chill CBD Pet Treats", category: "Pet Wellness", price: "$25", rating: "4.6", reviews: 112, img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=400" },
+    { name: "Galveston Glow Serum", category: "Topicals", price: "$40", rating: "4.8", reviews: 67, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400" },
+    { name: "Texas Citrus Gummies", category: "Gummies", price: "$32", rating: "4.9", reviews: 154, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
   ];
 
   return (
-    <section className="pt-32 pb-24 px-6 min-h-screen">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <Percent className="text-emerald-400" size={48} />
-          <div>
-            <h2 className="text-5xl font-black uppercase italic tracking-tighter">Weekly Steals</h2>
-            <p className="text-emerald-100/40 text-sm font-bold tracking-widest uppercase">The cheapest top-tier medicinal goods in Texas</p>
+    <div className="relative z-10">
+      <section className="relative pt-40 pb-20 px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+          <div className="z-10 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100/40 dark:bg-emerald-950/40 border border-emerald-500/30 rounded-full text-emerald-600 dark:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-8 shadow-[0_0_20px_rgba(16,185,129,0.1)] backdrop-blur-sm">
+              <MapPin size={12} /> The One-Stop TX Medicinal Portal
+            </div>
+            <h1 className="text-6xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter uppercase italic text-emerald-950 dark:text-emerald-50">
+              KNOWLEDGE <br /> <span className="text-emerald-500 drop-shadow-[0_0_30px_rgba(16,185,129,0.3)]">& RELIEF.</span>
+            </h1>
+            <p className="text-lg text-emerald-900/70 dark:text-emerald-100/70 mb-10 max-w-lg leading-relaxed font-medium">
+              We don't just sell; we curate. Discover the best verified deals, science-backed education, and a community dedicated to healing.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <button
+                className="bg-emerald-500 hover:bg-emerald-400 text-white dark:text-[#050605] font-black uppercase text-xs tracking-[0.2em] px-8 py-4 rounded-xl flex items-center gap-3 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transition-all hover:-translate-y-1"
+                onClick={() => document.getElementById('shop-grid').scrollIntoView({ behavior: 'smooth' })}
+              >
+                Enter Shop <ArrowRight size={18} />
+              </button>
+              <button
+                onClick={() => setActiveTab('deals')}
+                className="bg-[#0a0d0a] border border-emerald-500/30 hover:border-emerald-400 px-8 py-4 rounded-xl font-black text-xs uppercase tracking-[0.2em] transition-all hover:bg-emerald-100/30 dark:bg-emerald-950/30 text-emerald-950 dark:text-emerald-50"
+              >
+                View Steals
+              </button>
+            </div>
+          </div>
+          <div className="relative animate-in fade-in duration-1000 delay-300">
+            <div className="absolute inset-0 bg-emerald-500/20 blur-[100px] rounded-full point-events-none"></div>
+            <div className="w-full aspect-square md:aspect-video lg:aspect-square rounded-[3rem] overflow-hidden border border-emerald-500/20 relative bg-emerald-100/20 dark:bg-emerald-950/20 z-10 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1590156221122-c748e78f2a7a?auto=format&fit=crop&q=80&w=1200"
+                className="w-full h-full object-cover"
+                alt="Community Focus"
+                onError={handleImageError}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050605] via-[#050605]/40 to-transparent"></div>
+              <div className="absolute bottom-10 left-10 right-10 flex gap-4">
+                <div className="bg-emerald-50 dark:bg-[#050605]/80 backdrop-blur-md p-4 rounded-2xl border border-emerald-500/20 flex items-center gap-4 flex-1">
+                  <ShieldCheck className="text-emerald-600 dark:text-emerald-400" size={32} />
+                  <div>
+                    <h4 className="font-bold uppercase tracking-tight text-sm">Lab Tested</h4>
+                    <p className="text-[10px] text-emerald-900/50 dark:text-emerald-100/50 uppercase tracking-widest">100% Vetted</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {deals.map((deal, idx) => (
-            <div key={idx} className="bg-[#121612] border border-emerald-900/30 rounded-3xl p-8 hover:border-emerald-500/50 transition-all group">
-              <div className="bg-emerald-500 text-black font-black text-[10px] px-3 py-1 rounded-full w-fit mb-6">
-                {deal.discount}
-              </div>
-              <h3 className="text-2xl font-bold mb-2">{deal.title}</h3>
-              <p className="text-emerald-100/40 text-sm mb-8 font-medium">Verified Vendor: <span className="text-emerald-400">{deal.brand}</span></p>
-              <div className="flex justify-between items-center pt-6 border-t border-emerald-900/30">
-                <span className="text-[10px] font-bold text-red-400 uppercase tracking-widest">{deal.expiry}</span>
-                <button className="text-white group-hover:text-emerald-400 transition-colors">
-                  <ArrowRight />
+      </section>
+
+      <section id="shop-grid" className="py-24 px-6 border-t border-emerald-300/20 dark:border-emerald-900/20 bg-emerald-100/30 dark:bg-[#080a08]/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="text-4xl font-black uppercase italic tracking-tighter mb-4 flex items-center gap-3">
+                <ShoppingBag className="text-emerald-500" size={32} />
+                Curated Apothecary
+              </h2>
+              <p className="text-emerald-900/60 dark:text-emerald-100/60 max-w-xl font-medium">Explore premium selections tailored for relief, relaxation, and overall wellness. Vetted by the community.</p>
+            </div>
+
+            <div className="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto no-scrollbar">
+              {categories.map((cat, i) => (
+                <button key={i} className="whitespace-nowrap bg-emerald-50 dark:bg-[#050605] border border-emerald-300/40 dark:border-emerald-900/40 hover:border-emerald-500/50 px-5 py-3 rounded-xl text-xs font-bold tracking-widest uppercase text-emerald-900/70 dark:text-emerald-100/70 hover:text-emerald-600 dark:text-emerald-400 transition-colors">
+                  {cat.title}
                 </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {products.map((p, i) => (
+              <div key={i} className="bg-emerald-50 dark:bg-[#050605] border border-emerald-300/30 dark:border-emerald-900/30 rounded-3xl overflow-hidden hover:border-emerald-500/40 transition-all group flex flex-col">
+                <div className="h-48 overflow-hidden relative border-b border-emerald-300/30 dark:border-emerald-900/30">
+                  <img src={p.img} alt={p.name} onError={handleImageError} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div className="absolute top-4 left-4 bg-emerald-50 dark:bg-[#050605]/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    {p.category}
+                  </div>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="font-bold text-lg leading-tight group-hover:text-emerald-600 dark:text-emerald-400 transition-colors">{p.name}</h3>
+                  </div>
+                  <div className="flex items-center gap-2 mb-6 text-xs text-emerald-900/50 dark:text-emerald-100/50">
+                    <Star size={14} className="fill-emerald-500 text-emerald-500" /> {p.rating} ({p.reviews})
+                  </div>
+                  <div className="mt-auto flex justify-between items-center pt-4">
+                    <span className="font-black text-xl">{p.price}</span>
+                    <a href={`https://katalys.com/outbound?id=${KAM_SCRIPT_ID}&product=store`} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/40 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white dark:text-[#050605] px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center gap-2 text-center w-auto">
+                      Buy Now
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const DealsPage = () => {
+  const [sortMethod, setSortMethod] = useState('value');
+
+  const rawDeals = [
+    { title: "2-for-1 Hill Country Gummies", brand: "LoneStar Botanicals", expiry: "Ends in 2 days", discount: "50% OFF", price: 25, valueScore: 98, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
+    { title: "Bulk Relief Tincture Bundle", brand: "Texas Relief Co.", expiry: "Ends in 5 days", discount: "SAVE $40", price: 80, valueScore: 90, img: "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&q=80&w=400" },
+    { title: "First-Time Patient Box", brand: "TXTHC Selection", expiry: "Weekly Deal", discount: "30% OFF", price: 45, valueScore: 95, img: "https://images.unsplash.com/photo-1629363447934-8ab01c0022a8?auto=format&fit=crop&q=80&w=400" },
+    { title: "Clear Mind Vape Starter", brand: "VaporTX", expiry: "Limited Stock", discount: "20% OFF", price: 20, valueScore: 85, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=400" },
+  ];
+
+  const deals = [...rawDeals].sort((a, b) => {
+    if (sortMethod === 'cheap') return a.price - b.price;
+    return b.valueScore - a.valueScore;
+  });
+
+  return (
+    <section className="pt-32 pb-24 px-6 min-h-screen relative z-10">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8">
+          <div className="flex items-center gap-4 animate-in fade-in slide-in-from-left-4">
+            <div className="w-16 h-16 bg-emerald-200/30 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center border border-emerald-500/20">
+              <Percent className="text-emerald-600 dark:text-emerald-400" size={32} />
+            </div>
+            <div>
+              <h2 className="text-5xl font-black uppercase italic tracking-tighter">Weekly Steals</h2>
+              <p className="text-emerald-900/50 dark:text-emerald-100/50 text-sm font-bold tracking-widest uppercase mt-2">The cheapest top-tier medicinal goods in Texas</p>
+            </div>
+          </div>
+
+          <div className="flex gap-2 bg-emerald-50 dark:bg-[#050605] p-1.5 rounded-xl border border-emerald-300/30 dark:border-emerald-900/30">
+            <button
+              onClick={() => setSortMethod('value')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all gap-2 flex items-center ${sortMethod === 'value' ? 'bg-emerald-200/40 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400' : 'text-emerald-900/40 dark:text-emerald-100/40 hover:text-emerald-100'}`}
+            >
+              <Star size={14} /> Best Value
+            </button>
+            <button
+              onClick={() => setSortMethod('cheap')}
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all gap-2 flex items-center ${sortMethod === 'cheap' ? 'bg-emerald-200/40 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400' : 'text-emerald-900/40 dark:text-emerald-100/40 hover:text-emerald-100'}`}
+            >
+              <ArrowDownUp size={14} /> Lowest Price
+            </button>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {deals.map((deal, idx) => (
+            <div key={idx} className="bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-3xl overflow-hidden hover:border-emerald-500/50 transition-all group shadow-lg hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] flex flex-col animate-in fade-in slide-in-from-bottom-8" style={{ animationDelay: `${idx * 100}ms` }}>
+              <div className="h-40 relative overflow-hidden">
+                <img src={deal.img} onError={handleImageError} alt={deal.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80 group-hover:opacity-100" />
+                <div className="absolute top-4 left-4 bg-emerald-500 text-white dark:text-[#050605] font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
+                  {deal.discount}
+                </div>
+              </div>
+
+              <div className="p-8 flex flex-col flex-1">
+                <h3 className="text-2xl font-bold mb-2 leading-tight group-hover:text-emerald-300 transition-colors uppercase tracking-tight">{deal.title}</h3>
+                <p className="text-emerald-900/40 dark:text-emerald-100/40 text-sm mb-6 font-medium">Verified Vendor: <span className="text-emerald-600 dark:text-emerald-400">{deal.brand}</span></p>
+
+                <div className="mt-auto pt-6 border-t border-emerald-300/30 dark:border-emerald-900/30 flex justify-between items-center">
+                  <div>
+                    <span className="text-2xl font-black">${deal.price}</span>
+                    <span className="block text-[10px] font-bold text-emerald-500/70 uppercase tracking-widest mt-1">{deal.expiry}</span>
+                  </div>
+                  <a href={`https://katalys.com/outbound?id=${KAM_SCRIPT_ID}&deal=steals`} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/30 dark:bg-emerald-950/30 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white dark:text-[#050605] px-5 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all flex items-center gap-2 border border-emerald-500/30 hover:border-emerald-500">
+                    Get Deal <ArrowRight size={16} />
+                  </a>
+                </div>
               </div>
             </div>
           ))}
@@ -178,128 +418,244 @@ const DealsPage = () => {
   );
 };
 
-const EducationPage = () => (
-  <section className="pt-32 pb-24 px-6 min-h-screen">
-    <div className="max-w-7xl mx-auto">
-      <div className="flex items-center gap-4 mb-12">
-        <BookOpen className="text-emerald-400" size={48} />
-        <div>
-          <h2 className="text-5xl font-black uppercase italic tracking-tighter">Medicine Lab</h2>
-          <p className="text-emerald-100/40 text-sm font-bold tracking-widest uppercase">Science-backed news & guidance</p>
-        </div>
-      </div>
-      
-      <div className="grid lg:grid-cols-2 gap-12">
-        <div className="bg-emerald-900/10 border border-emerald-900/30 rounded-[3rem] p-10 overflow-hidden relative group">
-           <Newspaper className="absolute -top-10 -right-10 text-emerald-500/5 w-64 h-64" />
-           <span className="text-emerald-500 font-black text-xs tracking-widest uppercase mb-4 block">Latest Research</span>
-           <h3 className="text-3xl font-bold mb-6">Understanding THC for Chronic Nerve Pain in Seniors</h3>
-           <p className="text-emerald-100/50 mb-8 leading-relaxed">Recent studies from Texas medical research groups show a 40% reduction in inflammatory markers with consistent micro-dosing...</p>
-           <button className="font-black text-xs uppercase tracking-widest flex items-center gap-2 text-emerald-400">Read Research <ArrowRight size={14} /></button>
-        </div>
-        <div className="grid gap-6">
-          <div className="bg-[#121612] border border-emerald-900/30 rounded-3xl p-6 flex gap-6 items-center">
-            <div className="w-20 h-20 bg-emerald-900/50 rounded-2xl flex items-center justify-center shrink-0">
-              <Play className="fill-emerald-400 text-emerald-400" />
+const EducationPage = () => {
+  return (
+    <section className="pt-32 pb-24 px-6 min-h-screen relative z-10">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8">
+          <div className="flex items-center gap-4 animate-in fade-in">
+            <div className="w-16 h-16 bg-blue-900/20 rounded-2xl flex items-center justify-center border border-blue-500/20">
+              <BookOpen className="text-blue-400" size={32} />
             </div>
             <div>
-              <h4 className="font-bold mb-1 uppercase tracking-tight">How to read a COA Lab Report</h4>
-              <p className="text-xs text-emerald-100/30">Video Tutorial • 4 mins</p>
+              <h2 className="text-5xl font-black uppercase italic tracking-tighter">Medicine Lab</h2>
+              <p className="text-emerald-900/50 dark:text-emerald-100/50 text-sm font-bold tracking-widest uppercase mt-2">Science-backed news & community guidance</p>
             </div>
           </div>
-          <div className="bg-[#121612] border border-emerald-900/30 rounded-3xl p-6 flex gap-6 items-center">
-             <div className="w-20 h-20 bg-emerald-900/50 rounded-2xl flex items-center justify-center shrink-0">
-              <Zap className="text-emerald-400" />
+
+          <div className="relative w-full md:w-72">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-900/30 dark:text-emerald-100/30" size={18} />
+            <input
+              type="text"
+              placeholder="Search knowledge base..."
+              className="w-full bg-emerald-50 dark:bg-[#050605] border border-emerald-300/40 dark:border-emerald-900/40 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-emerald-500/60 transition-colors text-emerald-950 dark:text-emerald-50 placeholder-emerald-100/30"
+            />
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-8">
+          {/* Featured Video Player */}
+          <div className="lg:col-span-8 bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-[2.5rem] overflow-hidden shadow-xl flex flex-col">
+            <div className="aspect-video relative bg-[#030403] w-full isolate">
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                title="Featured Medical Video"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
             </div>
-            <div>
-              <h4 className="font-bold mb-1 uppercase tracking-tight">Texas THC Legal Guidelines 2024</h4>
-              <p className="text-xs text-emerald-100/30">Community Guide • PDF</p>
+            <div className="p-8">
+              <div className="inline-block px-3 py-1 bg-blue-900/40 text-blue-400 rounded-md text-[10px] font-black uppercase tracking-widest mb-4">Featured Module</div>
+              <h3 className="text-3xl font-black uppercase tracking-tight mb-3">The Endocannabinoid System Explained</h3>
+              <p className="text-emerald-900/60 dark:text-emerald-100/60 leading-relaxed max-w-2xl font-medium">A deep dive into how cannabinoids interact with your body to promote homeostasis, reduce inflammation, and manage chronic pain.</p>
             </div>
+          </div>
+
+          {/* Science Feed */}
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-emerald-500/80 mb-2 flex items-center gap-2">
+              <Newspaper size={14} /> Science Feed
+            </h4>
+
+            {[
+              { title: "Understanding THC vs CBD Synergy", type: "Article", time: "5 min read", icon: <FlaskConical className="text-purple-400" /> },
+              { title: "How to read a COA Lab Report", type: "Tutorial", time: "8 min watch", icon: <PlayCircle className="text-emerald-600 dark:text-emerald-400" /> },
+              { title: "Texas Compassionate Use 2024", type: "Guide", time: "PDF Guide", icon: <ShieldCheck className="text-blue-400" /> }
+            ].map((feed, idx) => (
+              <div key={idx} className="bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-3xl p-6 hover:border-emerald-500/40 transition-all cursor-pointer group flex gap-4 items-center">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-[#050605] border border-emerald-300/40 dark:border-emerald-900/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  {feed.icon}
+                </div>
+                <div>
+                  <h5 className="font-bold text-sm leading-tight mb-1 group-hover:text-emerald-300 transition-colors">{feed.title}</h5>
+                  <p className="text-[10px] uppercase tracking-widest text-emerald-900/40 dark:text-emerald-100/40 font-bold">{feed.type} • {feed.time}</p>
+                </div>
+              </div>
+            ))}
+
+            <button className="w-full mt-auto bg-emerald-100/20 dark:bg-emerald-950/20 border border-emerald-300/50 dark:border-emerald-900/50 hover:bg-emerald-200/40 dark:bg-emerald-900/40 hover:border-emerald-500/50 py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all text-emerald-600 dark:text-emerald-400">
+              View All Resources
+            </button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 const FunPage = () => {
   const [score, setScore] = useState(0);
+  const [highScore, setHighScore] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [pos, setPos] = useState(50);
   const [items, setItems] = useState([]);
-  
-  // Simple Game Logic
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const playAreaRef = useRef(null);
+
+  // High Score Init
+  useEffect(() => {
+    const saved = localStorage.getItem('txthc_gummy_score');
+    if (saved) setHighScore(parseInt(saved, 10));
+  }, []);
+
+  // Update High Score
+  useEffect(() => {
+    if (score > highScore) {
+      setHighScore(score);
+      localStorage.setItem('txthc_gummy_score', score.toString());
+    }
+  }, [score, highScore]);
+
+  // Game Loop
   useEffect(() => {
     if (!isPlaying) return;
     const interval = setInterval(() => {
-      setItems(prev => [...prev, { id: Date.now(), x: Math.random() * 90, y: 0 }]);
-    }, 1000);
+      setItems(prev => [...prev, { id: Date.now(), x: 10 + Math.random() * 80, y: -10, type: Math.random() > 0.8 ? 'gold' : 'normal' }]);
+    }, 800);
     return () => clearInterval(interval);
   }, [isPlaying]);
 
   useEffect(() => {
     if (!isPlaying) return;
     const moveInterval = setInterval(() => {
-      setItems(prev => prev.map(item => ({ ...item, y: item.y + 2 })).filter(item => item.y < 100));
-    }, 50);
+      setItems(prev => prev.map(item => ({ ...item, y: item.y + 1.5 })).filter(item => item.y < 110));
+    }, 30);
     return () => clearInterval(moveInterval);
   }, [isPlaying]);
 
-  const catchItem = (id) => {
-    setScore(s => s + 10);
+  const catchItem = (id, type) => {
+    setScore(s => s + (type === 'gold' ? 30 : 10));
     setItems(prev => prev.filter(i => i.id !== id));
+    // Visual sound effect indicator could go here if implemented
   };
 
   return (
-    <section className="pt-32 pb-24 px-6 min-h-screen">
+    <section className="pt-32 pb-24 px-6 min-h-screen relative z-10">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-             <Trophy className="text-emerald-400" size={48} />
-             <h2 className="text-5xl font-black uppercase italic tracking-tighter">The Lounge</h2>
-          </div>
-          <p className="text-emerald-100/40 text-sm font-bold tracking-widest uppercase mb-8">Kick back and harvest some community vibes</p>
-          
-          <div className="bg-[#121612] border-4 border-emerald-900/50 rounded-[2.5rem] w-full max-w-2xl h-[400px] relative overflow-hidden shadow-2xl">
-            {!isPlaying ? (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm z-10">
-                 <h3 className="text-3xl font-black mb-4 uppercase italic">Gummy Harvest</h3>
-                 <p className="text-sm text-emerald-100/50 mb-8 max-w-xs text-center font-medium">Catch the falling gummies to earn TXTHC community points!</p>
-                 <button 
-                  onClick={() => {setIsPlaying(true); setScore(0);}}
-                  className="bg-emerald-500 text-black font-black px-10 py-4 rounded-full uppercase tracking-widest hover:scale-105 transition-transform"
-                 >
-                   Start Game
-                 </button>
-              </div>
-            ) : (
-              <div className="relative w-full h-full p-4">
-                <div className="absolute top-4 left-6 font-black text-2xl italic">SCORE: {score}</div>
-                <button 
-                  onClick={() => setIsPlaying(false)}
-                  className="absolute top-4 right-6 text-[10px] font-black uppercase tracking-widest text-red-500 underline"
-                >
-                  Quit
-                </button>
-                
-                {items.map(item => (
-                  <div 
-                    key={item.id}
-                    onClick={() => catchItem(item.id)}
-                    className="absolute cursor-pointer animate-bounce"
-                    style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                  >
-                    <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center shadow-[0_0_10px_rgba(16,185,129,0.5)]">
-                      <Leaf size={16} className="text-black" />
-                    </div>
-                  </div>
-                ))}
 
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center text-[10px] font-bold text-emerald-100/20 uppercase tracking-[0.3em]">
-                  Tap to Harvest
-                </div>
+        {/* Radio Widget - Corner positioned on desktop */}
+        <div className="w-full max-w-4xl flex justify-center md:justify-end mb-8 relative z-30">
+          <div className="md:absolute md:-top-16 md:-right-8 bg-emerald-100/80 dark:bg-[#080a08]/80 border border-emerald-400/50 rounded-full px-6 py-3 flex items-center gap-6 shadow-[0_0_20px_rgba(16,185,129,0.2)] backdrop-blur-xl">
+            <div className="flex items-center gap-3">
+              <div className={`w-3 h-3 rounded-full ${musicPlaying ? 'bg-emerald-500 animate-pulse' : 'bg-emerald-900'}`}></div>
+              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Radio TXTHC</span>
+            </div>
+            <div className="h-4 w-[1px] bg-emerald-200/50 dark:bg-emerald-900/50"></div>
+            <div className="flex items-center gap-4 text-emerald-900/50 dark:text-emerald-100/50">
+              <button onClick={() => setMusicPlaying(!musicPlaying)} className="hover:text-emerald-600 dark:text-emerald-400 transition-colors">
+                {musicPlaying ? <PauseCircle size={20} /> : <PlayCircle size={20} />}
+              </button>
+              <button className="hover:text-emerald-600 dark:text-emerald-400 transition-colors">
+                <SkipForward size={20} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full max-w-4xl flex flex-col md:flex-row gap-8">
+          {/* Game Area */}
+          <div className="flex-1 bg-emerald-100/30 dark:bg-[#080a08] border-2 border-emerald-300/40 dark:border-emerald-900/40 rounded-[2.5rem] h-[500px] md:h-[600px] relative overflow-hidden shadow-2xl flex flex-col">
+            <div className="flex justify-between items-center p-6 border-b border-emerald-300/30 dark:border-emerald-900/30 bg-emerald-50 dark:bg-[#050605]/50 z-20">
+              <div className="flex items-center gap-2">
+                <Trophy className="text-yellow-500" size={20} />
+                <span className="font-black italic text-lg tracking-tight">HARVEST</span>
               </div>
-            )}
+              <div className="flex gap-6 items-center">
+                <div className="text-right">
+                  <div className="text-[9px] uppercase tracking-widest text-emerald-900/40 dark:text-emerald-100/40 font-bold mb-0.5">High Score</div>
+                  <div className="font-black text-emerald-500 leading-none">{highScore}</div>
+                </div>
+                <button onClick={() => setSoundEnabled(!soundEnabled)} className="text-emerald-900/40 dark:text-emerald-100/40 hover:text-emerald-600 dark:text-emerald-400 transition-colors">
+                  {soundEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="relative flex-1 overflow-hidden" ref={playAreaRef} style={{ touchAction: isPlaying ? 'none' : 'auto' }}>
+              {/* Background styling */}
+              <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/20 to-[#050605] pointer-events-none"></div>
+
+              {!isPlaying ? (
+                <div className="absolute inset-0 flex flex-col items-center justify-center z-10 p-6 text-center">
+                  <div className="w-24 h-24 bg-emerald-200/30 dark:bg-emerald-900/30 rounded-3xl mb-6 flex items-center justify-center border border-emerald-500/20 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+                    <Leaf className="text-emerald-600 dark:text-emerald-400" size={48} />
+                  </div>
+                  <h3 className="text-4xl font-black mb-4 uppercase italic tracking-tighter">Gummy Harvest</h3>
+                  <p className="text-sm text-emerald-900/60 dark:text-emerald-100/60 mb-8 max-w-sm font-medium">Test your reflexes. Tap the falling medicine to earn community points and compete with others.</p>
+                  <button
+                    onClick={() => { setIsPlaying(true); setScore(0); }}
+                    className="bg-emerald-500 text-white dark:text-[#050605] font-black px-12 py-4 rounded-xl uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                  >
+                    Start Harvesting
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="absolute top-4 left-6 z-10 flex flex-col">
+                    <span className="text-[10px] uppercase font-bold text-emerald-900/50 dark:text-emerald-100/50 tracking-widest">Score</span>
+                    <span className="font-black text-4xl leading-none text-emerald-950 dark:text-emerald-50">{score}</span>
+                  </div>
+                  <button
+                    onClick={() => setIsPlaying(false)}
+                    className="absolute top-4 right-6 z-10 bg-emerald-50 dark:bg-[#050605]/80 backdrop-blur-sm border border-red-500/30 text-red-400 px-4 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg hover:bg-red-500/20 transition-colors"
+                  >
+                    End Run
+                  </button>
+
+                  {items.map(item => (
+                    <div
+                      key={item.id}
+                      onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); catchItem(item.id, item.type); }}
+                      className="absolute cursor-pointer animate-in zoom-in duration-300 transform -translate-x-1/2 -translate-y-1/2 touch-none select-none"
+                      style={{ left: `${item.x}%`, top: `${item.y}%` }}
+                    >
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-90 ${item.type === 'gold' ? 'bg-yellow-400 shadow-[0_0_20px_rgba(250,204,21,0.6)]' : 'bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]'}`}>
+                        <Leaf size={24} className={item.type === 'gold' ? 'text-yellow-900' : 'text-white dark:text-[#050605]'} />
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center text-[10px] font-bold text-emerald-900/20 dark:text-emerald-100/20 uppercase tracking-[0.3em] pointer-events-none w-full">
+                    Tap medicine before it falls
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Leaderboard Sidebar */}
+          <div className="md:w-72 bg-emerald-50 dark:bg-[#050605] border border-emerald-300/30 dark:border-emerald-900/30 rounded-[2.5rem] p-6 flex flex-col">
+            <h4 className="font-black uppercase tracking-tight text-lg mb-6 flex items-center gap-2 border-b border-emerald-300/30 dark:border-emerald-900/30 pb-4">
+              <Users size={18} className="text-emerald-600 dark:text-emerald-400" /> Top Harvesters
+            </h4>
+            <div className="flex flex-col gap-4 flex-1">
+              {[
+                { rank: 1, name: "AustinWellness", score: 4250 },
+                { rank: 2, name: "LoneStar99", score: 3800 },
+                { rank: 3, name: "You (PB)", score: highScore, isYou: true },
+                { rank: 4, name: "GreenRelief", score: 2100 }
+              ].sort((a, b) => b.score - a.score).map((user, i) => (
+                <div key={i} className={`flex items-center justify-between p-3 rounded-xl border ${user.isYou ? 'bg-emerald-200/20 dark:bg-emerald-900/20 border-emerald-500/50' : 'bg-transparent border-emerald-300/20 dark:border-emerald-900/20'}`}>
+                  <div className="flex items-center gap-3">
+                    <span className={`text-[10px] font-black ${i === 0 ? 'text-yellow-400' : 'text-emerald-900/40 dark:text-emerald-100/40'}`}>#{i + 1}</span>
+                    <span className={`text-sm font-bold ${user.isYou ? 'text-emerald-600 dark:text-emerald-400' : 'text-emerald-50'}`}>{user.name}</span>
+                  </div>
+                  <span className="font-black text-sm">{user.score}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
