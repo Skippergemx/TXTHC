@@ -127,12 +127,14 @@ const App = () => {
           >
             {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <button
-            onClick={() => setIsJoinModalOpen(true)}
-            className="bg-emerald-600 text-white px-6 py-2.5 rounded-full hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all font-black shadow-[0_0_15px_rgba(16,185,129,0.4)]"
+          <a
+            href="https://t.me/+RUa5qyJHdOtkYjY1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-emerald-600 text-white px-6 py-2.5 rounded-full hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all font-black shadow-[0_0_15px_rgba(16,185,129,0.4)] block text-center"
           >
             JOIN US
-          </button>
+          </a>
         </div>
 
         <button className="md:hidden text-emerald-600 dark:text-emerald-400 p-2 bg-emerald-100/30 dark:bg-emerald-950/30 rounded-lg" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -164,12 +166,15 @@ const App = () => {
           >
             {isDarkMode ? <><Sun size={18} /> Light Mode</> : <><Moon size={18} /> Dark Mode</>}
           </button>
-          <button
-            onClick={() => { setIsJoinModalOpen(true); setIsMenuOpen(false); }}
-            className="w-full bg-emerald-600 text-white px-5 py-3 rounded-xl font-black mt-2 tracking-widest uppercase"
+          <a
+            href="https://t.me/+RUa5qyJHdOtkYjY1"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMenuOpen(false)}
+            className="w-full bg-emerald-600 text-white px-5 py-3 rounded-xl font-black mt-2 tracking-widest uppercase block text-center"
           >
             Join the Community
-          </button>
+          </a>
         </div>
       )}
     </nav>
@@ -219,21 +224,21 @@ const App = () => {
 
 const ShopPage = ({ setActiveTab }) => {
   const categories = [
-    { title: "Tinctures", count: "12 Products" },
-    { title: "Gummies", count: "24 Products" },
-    { title: "Topicals", count: "8 Products" },
-    { title: "Pet Wellness", count: "5 Products" },
+    { title: "Mushrooms", count: "12 Products" },
+    { title: "Gummies", count: "6 Products" },
+    { title: "Vapes & Carts", count: "10 Products" },
+    { title: "Syrup", count: "4 Products" },
   ];
 
   const products = [
-    { name: "Hill Country Relief Drops", category: "Tinctures", price: "$45", rating: "4.9", reviews: 128, img: "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&q=80&w=400" },
-    { name: "LoneStar Nighttime Gummies", category: "Gummies", price: "$30", rating: "4.8", reviews: 95, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
-    { name: "Desert Bloom Muscle Rub", category: "Topicals", price: "$55", rating: "5.0", reviews: 42, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400" },
-    { name: "Pawsitive Vibes Pet Oil", category: "Pet Wellness", price: "$35", rating: "4.7", reviews: 88, img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=400" },
-    { name: "Solarpunk Energy Drops", category: "Tinctures", price: "$50", rating: "4.9", reviews: 210, img: "https://images.unsplash.com/photo-1629363447934-8ab01c0022a8?auto=format&fit=crop&q=80&w=400" },
-    { name: "Austin Chill CBD Pet Treats", category: "Pet Wellness", price: "$25", rating: "4.6", reviews: 112, img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=400" },
-    { name: "Galveston Glow Serum", category: "Topicals", price: "$40", rating: "4.8", reviews: 67, img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400" },
-    { name: "Texas Citrus Gummies", category: "Gummies", price: "$32", rating: "4.9", reviews: 154, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
+    { name: "Mushroom Chocolate Bar", category: "Mushrooms", price: "$29.99", rating: "4.9", reviews: 345, url: "https://trehouse.com/products/magic-mushroom-chocolate-bar", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-product-mushroomchocolates-extrastrength-chocolatemilk-nov-11-2025.jpg?v=1771524943" },
+    { name: "Blue Raspberry Mushroom Gummies", category: "Mushrooms", price: "$29.99", rating: "4.8", reviews: 512, url: "https://trehouse.com/products/blue-raspberry-magic-mushroom-gummies", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-product-mushroomgummies-extrastrength-blueraspberry-nov-11-2025.jpg?v=1771524745" },
+    { name: "Delta 9 THC Gummies with CBD", category: "Gummies", price: "$34.99", rating: "4.9", reviews: 820, url: "https://trehouse.com/products/delta-9-gummies-with-cbd", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-gummies-20ct-pouch-peachpear-mar-05-2025.jpg?v=1761032292" },
+    { name: "THC-P Cartridge Rainbow Sherbet", category: "Vapes & Carts", price: "$39.99", rating: "4.7", reviews: 290, url: "https://trehouse.com/products/rainbow-sherbert-thc-p-cartridge", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-cartridge-rainbow-sherbet-individual-v2-feb-20-2023_03c33202-c7b3-4c00-959f-d1fa0ecf1961.jpg?v=1761034098" },
+    { name: "Delta 9 Bussin' Berry Syrup", category: "Syrup", price: "$24.99", rating: "4.8", reviews: 154, url: "https://trehouse.com/products/delta-9-syrup-bussin-berry-1000mg", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-syrup-berry-v1-aug-11-2022-1.jpg?v=1761040464" },
+    { name: "Microdose Mushroom Vape Pen", category: "Vapes & Carts", price: "$39.99", rating: "4.6", reviews: 112, url: "https://trehouse.com/products/blue-jello-magic-mushroom-vape-pen", img: "https://trehouse.com/cdn/shop/files/tre-mushroom-vapes-bluejello.jpg?v=1771540604" },
+    { name: "Strawberry Dream Mushroom Gummies", category: "Mushrooms", price: "$29.99", rating: "4.9", reviews: 421, url: "https://trehouse.com/products/strawberry-dream-magic-mushroom-gummies", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-product-mushroomgummies-extrastrength-strawberrydream-nov-11-2025.jpg?v=1771524747" },
+    { name: "Live Rosin Liquid Diamonds Vape", category: "Vapes & Carts", price: "$49.99", rating: "4.8", reviews: 632, url: "https://trehouse.com/products/live-rosin-liquid-diamond-vape-pen-pineapple-express-2g-disposable-hybrid", img: "https://trehouse.com/cdn/shop/files/trehouse-pineappleexpress-pen.jpg?v=1761041053" },
   ];
 
   return (
@@ -269,7 +274,7 @@ const ShopPage = ({ setActiveTab }) => {
             <div className="absolute inset-0 bg-emerald-500/20 blur-[100px] rounded-full point-events-none"></div>
             <div className="w-full aspect-square md:aspect-video lg:aspect-square rounded-[3rem] overflow-hidden border border-emerald-500/20 relative bg-emerald-100/20 dark:bg-emerald-950/20 z-10 shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1590156221122-c748e78f2a7a?auto=format&fit=crop&q=80&w=1200"
+                src="https://trehouse.com/cdn/shop/files/trehouse-photo-render-gummies-20ct-pouch-strawberrywatermelon-mar-05-2025.jpg?v=1761032261"
                 className="w-full h-full object-cover"
                 alt="Community Focus"
                 onError={handleImageError}
@@ -327,7 +332,7 @@ const ShopPage = ({ setActiveTab }) => {
                   </div>
                   <div className="mt-auto flex justify-between items-center pt-4">
                     <span className="font-black text-xl">{p.price}</span>
-                    <a href={`https://katalys.com/outbound?id=${KAM_SCRIPT_ID}&product=store`} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/40 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white dark:text-[#050605] px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center gap-2 text-center w-auto">
+                    <a href={p.url || 'https://trehouse.com/'} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/40 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white dark:text-[#050605] px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-colors flex items-center gap-2 text-center w-auto">
                       Buy Now
                     </a>
                   </div>
@@ -345,10 +350,10 @@ const DealsPage = () => {
   const [sortMethod, setSortMethod] = useState('value');
 
   const rawDeals = [
-    { title: "2-for-1 Hill Country Gummies", brand: "LoneStar Botanicals", expiry: "Ends in 2 days", discount: "50% OFF", price: 25, valueScore: 98, img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&q=80&w=400" },
-    { title: "Bulk Relief Tincture Bundle", brand: "Texas Relief Co.", expiry: "Ends in 5 days", discount: "SAVE $40", price: 80, valueScore: 90, img: "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?auto=format&fit=crop&q=80&w=400" },
-    { title: "First-Time Patient Box", brand: "TXTHC Selection", expiry: "Weekly Deal", discount: "30% OFF", price: 45, valueScore: 95, img: "https://images.unsplash.com/photo-1629363447934-8ab01c0022a8?auto=format&fit=crop&q=80&w=400" },
-    { title: "Clear Mind Vape Starter", brand: "VaporTX", expiry: "Limited Stock", discount: "20% OFF", price: 20, valueScore: 85, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=400" },
+    { title: "BOGO Mushroom Chocolates", brand: "TRĒ House", expiry: "Ends in 2 days", discount: "BOGO", price: 29.99, valueScore: 98, url: "https://trehouse.com/products/magic-mushroom-chocolate-bar", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-product-mushroomchocolates-extrastrength-chocolatemilk-nov-11-2025.jpg?v=1771524943" },
+    { title: "Delta 9 THC Gummies Bundle", brand: "TRĒ House", expiry: "Ends in 5 days", discount: "20% OFF", price: 27.99, valueScore: 90, url: "https://trehouse.com/products/delta-9-gummies-with-cbd", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-gummies-20ct-pouch-peachpear-mar-05-2025.jpg?v=1761032292" },
+    { title: "THC-P Cartridge Starter", brand: "TRĒ House", expiry: "Weekly Deal", discount: "15% OFF", price: 33.99, valueScore: 95, url: "https://trehouse.com/products/rainbow-sherbert-thc-p-cartridge", img: "https://trehouse.com/cdn/shop/files/trehouse-photo-render-cartridge-rainbow-sherbet-individual-v2-feb-20-2023_03c33202-c7b3-4c00-959f-d1fa0ecf1961.jpg?v=1761034098" },
+    { title: "Mushroom Vape Pen Special", brand: "TRĒ House", expiry: "Limited Stock", discount: "SAVE $10", price: 29.99, valueScore: 85, url: "https://trehouse.com/products/blue-jello-magic-mushroom-vape-pen", img: "https://trehouse.com/cdn/shop/files/tre-mushroom-vapes-bluejello.jpg?v=1771540604" },
   ];
 
   const deals = [...rawDeals].sort((a, b) => {
@@ -405,7 +410,7 @@ const DealsPage = () => {
                     <span className="text-2xl font-black">${deal.price}</span>
                     <span className="block text-[10px] font-bold text-emerald-500/70 uppercase tracking-widest mt-1">{deal.expiry}</span>
                   </div>
-                  <a href={`https://katalys.com/outbound?id=${KAM_SCRIPT_ID}&deal=steals`} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/30 dark:bg-emerald-950/30 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white dark:text-[#050605] px-5 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all flex items-center gap-2 border border-emerald-500/30 hover:border-emerald-500">
+                  <a href={deal.url || 'https://trehouse.com/'} target="_blank" rel="noopener noreferrer" className="bg-emerald-100/30 dark:bg-emerald-950/30 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white dark:text-[#050605] px-5 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all flex items-center gap-2 border border-emerald-500/30 hover:border-emerald-500">
                     Get Deal <ArrowRight size={16} />
                   </a>
                 </div>
@@ -419,6 +424,126 @@ const DealsPage = () => {
 };
 
 const EducationPage = () => {
+  const [activeArticle, setActiveArticle] = useState(null);
+
+  const scienceArticles = [
+    {
+      id: 'thc-cbd-synergy',
+      title: "Understanding THC vs CBD Synergy",
+      type: "Article",
+      time: "5 min read",
+      icon: <FlaskConical className="text-purple-400" />,
+      content: `The Entourage Effect: Why THC and CBD Work Better Together
+      
+It's a common misconception that CBD is the "medical" part of cannabis while THC is only for recreation. The truth is much more complex and fascinating. 
+
+When THC and CBD are consumed together, they create what scientists call "The Entourage Effect." This phenomenon means that the combined effect of the varied cannabis compounds is greater than the sum of their individual effects.
+
+CBD actually acts as a modulator for THC. It binds to different receptors in the endocannabinoid system, which can powerfully alter how THC interacts with your body. For example, a high-THC product might induce anxiety in some patients, but when accompanied by a robust dose of CBD, those anxious side effects are often mitigated, allowing for profound pain relief without the overwhelming psychotropic intensity.
+
+For optimal therapeutic relief, many patients find "1:1" ratios (equal parts THC and CBD) provide the perfect balance of comfort, clarity, and symptom management.`
+    },
+    {
+      id: 'coa-guide',
+      title: "How to read a COA Lab Report",
+      type: "Article",
+      time: "6 min read",
+      icon: <FlaskConical className="text-emerald-500" />,
+      content: `Decoding Your Medicine: A Comprehensive Guide to Certificates of Analysis (COA)
+      
+In the unregulated or loosely regulated cannabis market, a Certificate of Analysis (COA) is the only legitimate proof you have of your product's purity, potency, and safety. A COA is a verified document from an accredited, independent third-party laboratory that details precisely what is—and isn't—in your medicine.
+
+Step 1: Verify the Lab and Batch
+Always check the header of the COA. It should list the name of an ISO-accredited testing facility. Furthermore, cross-reference the batch number on the product you bought with the batch number on the COA. If they don't match, the report is useless to you.
+
+Step 2: Check the Cannabinoid Profile (Potency)
+This section tells you the concentration of cannabinoids like THC, CBD, CBG, and CBN. If a product claims to have 1000mg of CBD, this section should reflect a number very close to that. It also proves the product is legally compliant (e.g., Delta-9 THC levels are below 0.3% by dry weight if applicable).
+
+Step 3: Analyze the Terpene Profile
+Terpenes dictate the aroma and flavor of the cannabis, but they also contribute heavily to the medicinal benefits (the entourage effect). Knowing the dominant terpenes (like myrcene for relaxation or limonene for mood elevation) helps you predict the effects of the product.
+
+Step 4: The Crucial Safety Screenings
+Scroll down to the safety sections to look for "Pass" or "ND" (Non-Detectable) on the following:
+• Heavy Metals: Lead, arsenic, mercury.
+• Pesticides: Harmful agricultural chemicals.
+• Residual Solvents: Leftover chemicals from the extraction process (like butane or ethanol).
+• Microbials: Mold, yeast, salmonella, and E. coli.
+
+At TXTHC, we mandate full-panel COAs for every product we curate because your safety and healing are our top priorities.`
+    },
+    {
+      id: 'tcu-2024',
+      title: "Texas Compassionate Use 2024",
+      type: "Article",
+      time: "8 min read",
+      icon: <FlaskConical className="text-blue-400" />,
+      content: `Navigating the Texas Compassionate Use Program (TCUP) in 2024
+      
+The landscape of medical cannabis in Texas is slowly evolving. The Texas Compassionate Use Program (TCUP) is the state's official channel for patients to access regulated, low-THC medical cannabis. While the law remains restrictive compared to other states, understanding its 2024 parameters is crucial for patients seeking alternative relief.
+
+Who Qualifies for TCUP?
+As of 2024, the state allows physicians to prescribe low-THC cannabis for patients diagnosed with specific conditions, including but not limited to:
+• Epilepsy and seizure disorders
+• Multiple Sclerosis (MS)
+• Spasticity
+• Amyotrophic lateral sclerosis (ALS)
+• Autism
+• Terminal cancer
+• Incurable neurodegenerative diseases (like Alzheimer's or Parkinson's)
+• Post-Traumatic Stress Disorder (PTSD)
+
+The Limits of "Low-THC"
+Under current Texas law, "low-THC" cannabis is defined as containing no more than 1% Delta-9 THC by weight. While this limit is frustrating for advocates who argue patients need stronger therapeutic dosages, the synergy of 1% THC combined with high CBD can still provide powerful relief for inflammation, neurological issues, and chronic pain.
+
+How to Register
+Unlike other states, there is no physical "medical marijuana card" in Texas. Instead, the process works through a digital registry:
+1. Find a registered TCUP physician.
+2. Have a consultation (often available via telehealth).
+3. If approved, the doctor enters your prescription into the Compassionate Use Registry of Texas (CURT).
+4. You can then fulfill that prescription at an official licensed statewide dispensary.
+
+The Future of Texas Cannabis
+Advocacy groups are continually working with the state legislature to expand the list of qualifying conditions (such as adding chronic pain) and remove the restrictive 1% THC cap. Until then, we at TXTHC are committed to helping our community navigate these legal avenues while providing the highest quality, federally compliant hemp-derived alternatives available on the market.`
+    }
+  ];
+
+  if (activeArticle) {
+    return (
+      <section className="pt-32 pb-24 px-6 min-h-screen relative z-10">
+        <div className="max-w-4xl mx-auto">
+          <button
+            onClick={() => setActiveArticle(null)}
+            className="mb-8 flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-widest text-xs hover:text-emerald-500 transition-colors"
+          >
+            <ArrowRight size={16} className="rotate-180" /> Back to Medicine Lab
+          </button>
+
+          <div className="bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-[2.5rem] p-8 md:p-12 shadow-xl animate-in fade-in slide-in-from-bottom-4">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-[#050605] border border-emerald-300/40 dark:border-emerald-900/40 flex items-center justify-center shrink-0">
+                {activeArticle.icon}
+              </div>
+              <div>
+                <div className="inline-block px-3 py-1 bg-blue-900/40 text-blue-400 rounded-md text-[10px] font-black uppercase tracking-widest mb-2">{activeArticle.type}</div>
+                <p className="text-[10px] uppercase tracking-widest text-emerald-900/40 dark:text-emerald-100/40 font-bold">{activeArticle.time}</p>
+              </div>
+            </div>
+
+            <h1 className="text-4xl md:text-5xl font-black uppercase italic tracking-tighter mb-8">{activeArticle.title}</h1>
+
+            <div className="prose prose-emerald dark:prose-invert max-w-none">
+              {activeArticle.content.split('\n\n').map((paragraph, i) => (
+                <p key={i} className="text-emerald-900/80 dark:text-emerald-100/80 leading-relaxed font-medium mb-6 text-lg">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="pt-32 pb-24 px-6 min-h-screen relative z-10">
       <div className="max-w-7xl mx-auto">
@@ -449,8 +574,8 @@ const EducationPage = () => {
             <div className="aspect-video relative bg-[#030403] w-full isolate">
               <iframe
                 className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-                title="Featured Medical Video"
+                src="https://www.youtube.com/embed/qBRaI0ZeAf8?start=108"
+                title="Featured Medical Video: The Endocannabinoid System"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -469,18 +594,18 @@ const EducationPage = () => {
               <Newspaper size={14} /> Science Feed
             </h4>
 
-            {[
-              { title: "Understanding THC vs CBD Synergy", type: "Article", time: "5 min read", icon: <FlaskConical className="text-purple-400" /> },
-              { title: "How to read a COA Lab Report", type: "Tutorial", time: "8 min watch", icon: <PlayCircle className="text-emerald-600 dark:text-emerald-400" /> },
-              { title: "Texas Compassionate Use 2024", type: "Guide", time: "PDF Guide", icon: <ShieldCheck className="text-blue-400" /> }
-            ].map((feed, idx) => (
-              <div key={idx} className="bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-3xl p-6 hover:border-emerald-500/40 transition-all cursor-pointer group flex gap-4 items-center">
+            {scienceArticles.map((article) => (
+              <div
+                key={article.id}
+                onClick={() => setActiveArticle(article)}
+                className="bg-emerald-100/30 dark:bg-[#080a08] border border-emerald-300/30 dark:border-emerald-900/30 rounded-3xl p-6 hover:border-emerald-500/40 transition-all cursor-pointer group flex gap-4 items-center"
+              >
                 <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-[#050605] border border-emerald-300/40 dark:border-emerald-900/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  {feed.icon}
+                  {article.icon}
                 </div>
                 <div>
-                  <h5 className="font-bold text-sm leading-tight mb-1 group-hover:text-emerald-300 transition-colors">{feed.title}</h5>
-                  <p className="text-[10px] uppercase tracking-widest text-emerald-900/40 dark:text-emerald-100/40 font-bold">{feed.type} • {feed.time}</p>
+                  <h5 className="font-bold text-sm leading-tight mb-1 group-hover:text-emerald-300 transition-colors">{article.title}</h5>
+                  <p className="text-[10px] uppercase tracking-widest text-emerald-900/40 dark:text-emerald-100/40 font-bold">{article.type} • {article.time}</p>
                 </div>
               </div>
             ))}
